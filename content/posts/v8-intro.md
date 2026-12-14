@@ -1,5 +1,5 @@
 ---
-title: V8 - le moteur, les sources, la compilation
+title: V8 - Intro
 date: 2026-11-22
 level: 1
 tags: v8, javascript, browser, pwn
@@ -118,7 +118,7 @@ Le flag qu'on garde tout le temps sous la main, c'est **`--allow-natives-syntax`
 | **`gni/`** | Includes GN partagés (`v8.gni`, etc.) qui factorisent la config. |
 | **`tools/dev/gm.py`** | Le wrapper gn+ninja de confort. |
 
-### Un args.gn orienté pwn
+### Un args.gn par exemple
 
 Pour débugger / exploiter, on veut un **release** (réaliste, c'est ce que tourne en prod) mais avec les helpers d'introspection activés :
 
@@ -140,7 +140,7 @@ gn gen out/pwn
 ninja -C out/pwn d8
 ```
 
-## Introspection : d'un objet JS à la mémoire brute
+## Un jsobject en memoire
 
 Le point le plus important du setup : savoir **regarder un objet en mémoire**. On va passer du même objet vu par V8 (`%DebugPrint`), puis par gdb (`job`), puis en octets (`x/gx`), et montrer que c'est **la même chose** à trois niveaux de zoom.
 
@@ -322,7 +322,7 @@ Ce qu'on lit :
 - la case `a[0]` ne contient pas le tableau `o1`, elle contient **son adresse**, `0x3fa50104a5e9`, exactement celle que donne `%DebugPrint(o1)` ;
 - en mémoire, cette adresse est compressée : **`0104a5e9`**, 4 octets. Avec la base de la cage `0x3fa500000000`, on retrouve `0x3fa50104a5e9`. Les deux cases tiennent dans un seul qword.
 
-### Pourquoi c'est important en pwn
+### dans l'exploitation ?
 
 En JS, `a[0]` te rend **l'objet**, jamais son adresse. Le moteur la connaît, elle est écrite en clair dans le `FixedArray`, mais le langage ne l'expose pas.
 
